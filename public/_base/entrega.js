@@ -9,6 +9,8 @@ const FIREBASE = {
   messagingSenderId: "694864618930",
   appId: "1:694864618930:web:213a50f306a509e9fbf0ab"
 };
+/* aviso por e-mail (Google Apps Script na conta da Joana) */
+const AVISO_EMAIL = "https://script.google.com/macros/s/AKfycbxgSDMGgm6pqK0cVm34e47tdZDumQdSSVH2aS1k8Zv1QNV_7qLf2vTiE0AAsbOo-H4EIg/exec";
 document.body.insertAdjacentHTML("afterbegin", `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-carrossel" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15"/><path d="M7 3h14v15"/></symbol>
@@ -399,6 +401,12 @@ async function finaliza(){
     });
     ok = true;
   } catch(e){ console.error(e); }
+  if (ok && AVISO_EMAIL){
+    try {
+      fetch(AVISO_EMAIL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify({cliente: r.cliente, mes: r.mes, nome: r.nome, aprovados: r.aprovados, alteracoes: r.alteracoes, resumo: resumoTexto(r), link: location.href})});
+    } catch(e){}
+  }
   if (!ok){
     btn.disabled = false; btn.textContent = "tentar de novo";
     $("#nomeAviso").hidden = false; $("#nomeAviso").textContent = "Não conseguimos enviar agora. Confira a internet e tente de novo. Suas respostas continuam salvas.";
