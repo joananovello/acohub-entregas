@@ -403,8 +403,8 @@ async function finaliza(){
   } catch(e){ console.error(e); }
   if (ok && AVISO_EMAIL){
     try {
-      fetch(AVISO_EMAIL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"},
-        body: JSON.stringify({cliente: r.cliente, mes: r.mes, nome: r.nome, aprovados: r.aprovados, alteracoes: r.alteracoes, resumo: resumoTexto(r), link: location.href})});
+      const dadosAviso = JSON.stringify({cliente: r.cliente, mes: r.mes, nome: r.nome, aprovados: r.aprovados, alteracoes: r.alteracoes, resumo: resumoTexto(r).slice(0, 5000), link: location.href});
+      fetch(AVISO_EMAIL + "?d=" + encodeURIComponent(dadosAviso), {method: "GET", mode: "no-cors", cache: "no-store"});
     } catch(e){}
   }
   if (!ok){
