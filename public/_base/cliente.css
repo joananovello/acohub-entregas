@@ -1,0 +1,19 @@
+@font-face{font-family:"Santana Condensed";src:url(ds/Santana-BlackCondensed.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(ds/Montserrat-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(ds/Montserrat-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(ds/Montserrat-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Montserrat Alternates";src:url(ds/MontserratAlternates-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--creme:#F5F2EC;--tinta:#000;--suave:#5C5A56;--brasa:#FF3C20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--tinta);font:300 16px/1.55 Montserrat,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) 20px}
+.logo{width:120px;margin-bottom:40px}
+.arroba{font:700 clamp(26px,4vw,34px)/1.1 "Montserrat Alternates",Montserrat,sans-serif;color:var(--brasa);margin:0}
+h1{font:900 clamp(48px,9vw,96px)/.9 "Santana Condensed",Impact,sans-serif;text-transform:lowercase;margin:18px 0 10px}
+p.sub{font-weight:300;color:var(--suave);margin:0 0 36px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+li a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 4px;border-bottom:1px solid rgba(0,0,0,.12);color:inherit;text-decoration:none;font:900 22px/1.2 Montserrat,sans-serif;transition:padding .25s cubic-bezier(.22,.61,.36,1)}
+li a:hover{padding-left:12px}
+li a span{font:400 13px/1 Montserrat,sans-serif;border:1px solid var(--tinta);border-radius:9999px;padding:6px 14px}
+a:focus-visible{outline:2px solid var(--brasa);outline-offset:3px}
+footer{margin-top:48px;font:300 13px/1.4 Montserrat,sans-serif;color:var(--suave)}

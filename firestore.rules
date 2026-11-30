@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Aprovações das páginas de entrega.
+    // Qualquer pessoa com o link pode CRIAR uma aprovação, com o horário do servidor.
+    // Ninguém consegue ler, editar ou apagar pela página. A Joana vê tudo pelo console do Firebase.
+    match /aprovacoes/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['cliente','slug','mes','mesId','nome','aprovados','alteracoes','itens','resumo','registro','finalizadoLocal','criadoEm'])
+        && request.resource.data.criadoEm == request.time
+        && request.resource.data.slug is string && request.resource.data.slug.size() <= 60
+        && request.resource.data.mesId is string && request.resource.data.mesId.size() <= 10
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
+        && request.resource.data.itens is list && request.resource.data.itens.size() <= 60
+        && request.resource.data.resumo is string && request.resource.data.resumo.size() <= 50000;
+      allow read, update, delete: if false;
+    }
+
+    // Todo o resto fica fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
