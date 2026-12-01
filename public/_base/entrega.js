@@ -178,7 +178,7 @@ function render(){
   $("#mNum").textContent = typeof p.n === "number" ? pad(p.n) : "S";
   $("#mRot").textContent = p.rotulo;
   $("#mChips").innerHTML = `<span class="pill">${ico(p.tipo)}${nome[p.tipo]}</span><span class="pill">${esc(p.data)}</span>`;
-  $("#mLeg").innerHTML = p.legenda ? destaca(p.legenda) : `<span class="vazio">stories não leva legenda.</span>`;
+  $("#mLeg").innerHTML = p.legenda ? destaca(p.legenda) : `<span class="vazio">${p.tipo === "stories" ? "stories não leva legenda." : "legenda em produção."}</span>`;
   pintaAprov();
   $("#postAnt").disabled = atual === 0;
   $("#postProx").disabled = atual === posts.length - 1;
