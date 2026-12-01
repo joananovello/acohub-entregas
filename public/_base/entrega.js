@@ -101,7 +101,7 @@ document.body.insertAdjacentHTML("afterbegin", `
         </div>
         <button class="fechar" id="fechar" aria-label="fechar"><svg class="ico"><use href="#i-x"/></svg></button>
       </div>
-      <div class="legenda"><h4>legenda</h4><p id="mLeg"></p>
+      <div class="legenda"><div class="roteiro" id="mRotBox" hidden><h4>roteiro</h4><p id="mRoteiro"></p></div><h4>legenda</h4><p id="mLeg"></p>
       </div>
       <div class="aprov" id="aprov">
         <h4>aprove este post</h4>
@@ -179,6 +179,8 @@ function render(){
   $("#mRot").textContent = p.rotulo;
   $("#mChips").innerHTML = `<span class="pill">${ico(p.tipo)}${nome[p.tipo]}</span><span class="pill">${esc(p.data)}</span>`;
   $("#mLeg").innerHTML = p.legenda ? destaca(p.legenda) : `<span class="vazio">${p.tipo === "stories" ? "stories não leva legenda." : "legenda em produção."}</span>`;
+  $("#mRotBox").hidden = !p.roteiro;
+  $("#mRoteiro").textContent = p.roteiro || "";
   pintaAprov();
   $("#postAnt").disabled = atual === 0;
   $("#postProx").disabled = atual === posts.length - 1;

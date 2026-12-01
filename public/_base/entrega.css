@@ -111,6 +111,7 @@ footer{margin-top:44px;font:200 13px/1.4 var(--mont);color:var(--suave)}
 .legenda p{margin:0;white-space:pre-line;font:300 15px/1.6 var(--mont)}
 .legenda .hl{font:700 14.5px/1.6 var(--alt);text-decoration:underline;text-decoration-color:var(--brasa);text-decoration-thickness:1px;text-underline-offset:3px}
 .legenda .vazio{color:var(--suave)}
+.legenda .roteiro{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid #DDD9D2}.legenda .roteiro p{font-size:14px;color:var(--suave)}
 .nav-posts{display:flex;border-top:1px solid var(--linha)}
 .nav-posts button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;font:400 13px/1 var(--mont);transition:background .2s}
 .nav-posts button:hover{background:rgba(0,0,0,.05)}
