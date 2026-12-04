@@ -11,6 +11,8 @@ const FIREBASE = {
 };
 /* aviso por e-mail (Google Apps Script na conta da Joana) */
 const AVISO_EMAIL = "https://script.google.com/macros/s/AKfycbxgSDMGgm6pqK0cVm34e47tdZDumQdSSVH2aS1k8Zv1QNV_7qLf2vTiE0AAsbOo-H4EIg/exec";
+/* marca da página: AcoHub por padrão; um cliente pode trocar com "marca" no dados.js (ex.: Hok com a DeSanches) */
+const MARCA = Object.assign({logo:"/_base/ds/acohub-preto.svg", alt:"acohub", nome:"AcoHub", rodape:"acohub · creativity and connection", elemento:true}, (window.ENTREGA || {}).marca || {});
 document.body.insertAdjacentHTML("afterbegin", `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-carrossel" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15"/><path d="M7 3h14v15"/></symbol>
@@ -23,17 +25,18 @@ document.body.insertAdjacentHTML("afterbegin", `
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
   <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></symbol>
   <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
 <header class="barra">
-  <img src="/_base/ds/acohub-preto.svg" alt="acohub">
+  <img src="${MARCA.logo}" alt="${MARCA.alt}">
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side"><svg class="ico"><use href="#i-menu"/></svg>posts</button>
 </header>
 
 <aside class="side" id="side" aria-label="posts do mês">
   <div class="side-top">
-    <img class="logo" src="/_base/ds/acohub-preto.svg" alt="acohub">
+    <img class="logo" src="${MARCA.logo}" alt="${MARCA.alt}">
     <div><span class="pill entrega">entrega de conteúdo</span></div>
     <h1 class="cliente" id="cliente"></h1>
     <span class="pill" id="mesTag"></span>
@@ -64,7 +67,7 @@ document.body.insertAdjacentHTML("afterbegin", `
       <h2 class="secao" id="secao"></h2>
       <p class="respiro">os posts na ordem de publicação. toque em cada um para ver tudo.</p>
     </div>
-    <img class="espiral" src="/_base/ds/espiral.svg" alt="">
+    ${MARCA.elemento ? `<img class="espiral" src="/_base/ds/espiral.svg" alt="">` : ""}
   </div>
   <div class="destaques" id="destaques"></div>
   <div class="grade" id="grade"></div>
@@ -78,7 +81,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <h3>aprovações finalizadas neste aparelho</h3>
     <ul class="historico" id="historico"></ul>
   </section>
-  <footer>acohub · creativity and connection</footer>
+  <footer>${MARCA.rodape}</footer>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mRot">
@@ -101,7 +104,7 @@ document.body.insertAdjacentHTML("afterbegin", `
         </div>
         <button class="fechar" id="fechar" aria-label="fechar"><svg class="ico"><use href="#i-x"/></svg></button>
       </div>
-      <div class="legenda"><div class="roteiro" id="mRotBox" hidden><h4>roteiro</h4><p id="mRoteiro"></p></div><h4>legenda</h4><p id="mLeg"></p>
+      <div class="legenda"><p class="aviso-prod" id="mAvisoProd" hidden>este vídeo ainda está em produção, mas precisa da sua revisão. confira a capa, o roteiro e a legenda e responda abaixo, mesmo que o vídeo não esteja pronto.</p><div class="roteiro" id="mRotBox" hidden><h4>roteiro</h4><p id="mRoteiro"></p></div><h4>legenda</h4><p id="mLeg"></p>
       </div>
       <div class="aprov" id="aprov">
         <h4>aprove este post</h4>
@@ -109,8 +112,9 @@ document.body.insertAdjacentHTML("afterbegin", `
         <div class="escolha">
           <button class="opc" data-s="aprovado" aria-pressed="false"><svg class="ico"><use href="#i-ok"/></svg>aprovado</button>
           <button class="opc" data-s="alteracao" aria-pressed="false"><svg class="ico"><use href="#i-lapis"/></svg>alteração</button>
+          <button class="opc" data-s="producao" aria-pressed="false" hidden><svg class="ico"><use href="#i-relogio"/></svg>ainda em produção</button>
         </div>
-        <label class="ajuste" id="ajusteBox" hidden><span>o que precisa mudar?</span>
+        <label class="ajuste" id="ajusteBox" hidden><span id="ajusteT">o que precisa mudar?</span>
           <textarea id="ajuste" placeholder="Escreva aqui o ajuste. Ex.: no slide 3, trocar a palavra..."></textarea>
           <small class="salvo" id="salvo"></small></label>
         <p class="aviso" id="aprovAviso" hidden></p>
@@ -151,7 +155,7 @@ $("#contagem").innerHTML = [[nPosts,"posts"],[conta("carrossel"),"carrosséis"],
 
 $("#lista").innerHTML = posts.map((p,i) => `<li><button class="item" data-i="${i}" aria-label="${esc((typeof p.n==="number"?"post "+p.n:"stories")+", "+p.data+", "+p.rotulo)}">
   <span class="mini">${thumb(p)}</span>
-  <span class="meta"><span class="linha1"><span class="num">${p.n}</span>${ico(p.tipo)}${esc(p.data)}</span><span class="rot">${esc(p.rotulo)}</span></span>
+  <span class="meta"><span class="linha1"><span class="num">${p.n}</span>${ico(p.tipo)}${esc(p.data)}</span><span class="rot">${esc(p.rotulo)}</span>${p.emProducao ? `<span class="pill prod">em produção</span>` : ""}</span>
   <span class="st" data-st="${p.id}" aria-hidden="true"></span>
 </button></li>`).join("");
 
@@ -160,7 +164,7 @@ $("#destaques").innerHTML = stories.map(p => `<button class="bolinha" data-i="${
 
 $("#grade").innerHTML = feed.map(p => `<button class="cel" data-i="${posts.indexOf(p)}" aria-label="post ${p.n}, ${esc(p.data)}, ${esc(p.rotulo)}">
   ${p.tipo === "reel" ? capaHTML(p) : `<img src="${esc(p.midia[0])}" alt="${esc(p.rotulo)}" loading="lazy">`}
-  <span class="pill tag-n">${esc(p.data)}</span><span class="tipo">${ico(p.tipo)}</span><span class="st-cel" data-stc="${p.id}" hidden></span><span class="ver">ver</span>
+  <span class="pill tag-n">${esc(p.data)}</span><span class="tipo">${ico(p.tipo)}</span>${p.emProducao ? `<span class="pill prod cel-prod">em produção</span>` : ""}<span class="st-cel" data-stc="${p.id}" hidden></span><span class="ver">ver</span>
 </button>`).join("");
 
 /* visualizador */
@@ -179,8 +183,9 @@ function render(){
   $("#mRot").textContent = p.rotulo;
   $("#mChips").innerHTML = `<span class="pill">${ico(p.tipo)}${nome[p.tipo]}</span><span class="pill">${esc(p.data)}</span>`;
   $("#mLeg").innerHTML = p.legenda ? destaca(p.legenda) : `<span class="vazio">${p.tipo === "stories" ? "stories não leva legenda." : "legenda em produção."}</span>`;
-  $("#mRotBox").hidden = !p.roteiro;
-  $("#mRoteiro").textContent = p.roteiro || "";
+  $("#mAvisoProd").hidden = !p.emProducao;
+  $("#mRotBox").hidden = !(p.roteiro || p.emProducao);
+  $("#mRoteiro").textContent = p.roteiro || (p.emProducao ? "roteiro em produção." : "");
   pintaAprov();
   $("#postAnt").disabled = atual === 0;
   $("#postProx").disabled = atual === posts.length - 1;
@@ -282,17 +287,17 @@ const resp = ler(CHAVE) || {};
 let rodadas = ler(CHAVE + "-finalizadas") || [];
 let nomeSalvo = ler("acohub-aprovacao-nome") || "";
 const fmtData = iso => { const d = new Date(iso); return d.toLocaleDateString("pt-BR") + " às " + d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); };
-const statusNome = {aprovado:"aprovado", alteracao:"alteração"};
+const statusNome = {aprovado:"aprovado", alteracao:"alteração", producao:"ainda em produção"};
 const salvaResp = () => guardar(CHAVE, resp);
 
 function pintaStatus(){
   posts.forEach((p,i) => {
     const st = resp[p.id] && resp[p.id].status;
     const a = document.querySelector(`[data-st="${p.id}"]`);
-    if (a){ a.className = "st" + (st ? " " + st : ""); a.innerHTML = st === "aprovado" ? ico("ok") : st === "alteracao" ? ico("lapis") : ""; }
+    if (a){ a.className = "st" + (st ? " " + st : ""); a.innerHTML = st === "aprovado" ? ico("ok") : st === "alteracao" ? ico("lapis") : st === "producao" ? ico("relogio") : ""; }
     const c = document.querySelector(`[data-stc="${p.id}"]`);
     if (c){ c.hidden = !st; c.className = "st-cel" + (st ? " " + st : ""); c.textContent = st ? statusNome[st] : ""; }
-    document.querySelectorAll(`.cel[data-i="${i}"], .item[data-i="${i}"] .mini`).forEach(el => { el.classList.toggle("s-aprovado", st === "aprovado"); el.classList.toggle("s-alteracao", st === "alteracao"); });
+    document.querySelectorAll(`.cel[data-i="${i}"], .item[data-i="${i}"] .mini`).forEach(el => { el.classList.toggle("s-aprovado", st === "aprovado"); el.classList.toggle("s-alteracao", st === "alteracao"); el.classList.toggle("s-producao", st === "producao"); });
   });
   const feitos = posts.filter(p => resp[p.id] && resp[p.id].status).length;
   const tudo = feitos === posts.length;
@@ -313,7 +318,9 @@ function pintaAprov(){
   const p = posts[atual], r = resp[p.id] || {};
   $("#aprov").classList.toggle("s-aprovado", r.status === "aprovado");
   document.querySelectorAll(".opc").forEach(b => { b.setAttribute("aria-pressed", r.status === b.dataset.s); b.disabled = false; });
-  $("#ajusteBox").hidden = r.status !== "alteracao";
+  $('.opc[data-s="producao"]').hidden = !p.emProducao;
+  $("#ajusteBox").hidden = !(r.status === "alteracao" || r.status === "producao");
+  $("#ajusteT").textContent = r.status === "producao" ? "quer ajustar algo neste post? (opcional)" : "o que precisa mudar?";
   const ta = $("#ajuste"); if (document.activeElement !== ta) ta.value = r.texto || "";
   ta.disabled = false;
   $("#salvo").textContent = "";
@@ -368,19 +375,20 @@ document.querySelectorAll("[data-fin]").forEach(b => b.addEventListener("click",
     abreDlg(`<h2 id="dlgT">quase lá</h2><p>Antes de finalizar, falta:</p><ul>${li(falta,"sem resposta")}${li(semTexto,"marcado como alteração, sem o texto do ajuste")}</ul><div class="dlg-botoes"><button class="botao claro" data-fecha>voltar</button></div>`);
     return;
   }
-  const alt = posts.filter(p => resp[p.id].status === "alteracao").length;
-  abreDlg(`<h2 id="dlgT">finalizar aprovação?</h2><p>${posts.length - alt} aprovados e ${alt} com alteração.</p>
+  const alt = posts.filter(p => resp[p.id].status === "alteracao").length, prod = posts.filter(p => resp[p.id].status === "producao").length;
+  abreDlg(`<h2 id="dlgT">finalizar aprovação?</h2><p>${posts.length - alt - prod} aprovados e ${alt} com alteração${prod ? ` · ${prod} ainda em produção` : ""}.</p>
     <label class="ajuste"><span>seu nome</span><input id="nomeFin" type="text" autocomplete="name" value="${esc(nomeSalvo)}" placeholder="Seu nome completo"></label>
     <p class="aviso" id="nomeAviso" hidden>Escreva o seu nome para registrar a aprovação.</p>
     <p>A aprovação é enviada para a Joana com data e hora, e você baixa o comprovante. Se depois precisar mudar algo, é só finalizar de novo.</p>
     <div class="dlg-botoes"><button class="botao" data-confirma>finalizar</button><button class="botao claro" data-fecha>voltar</button></div>`);
 }));
 
+const prodN = r => (r.itens || []).filter(i => i.status === "producao").length;
 const resumoTexto = r => [
   `Aprovação ${r.cliente} · ${r.mes}`,
   `Finalizado em ${fmtData(r.em)} por ${r.nome}`,
-  `${r.aprovados} aprovados · ${r.alteracoes} com alteração`, ""
-].concat(r.itens.map(i => `${typeof i.n === "number" ? String(i.n).padStart(2,"0") : "S"} · ${i.data} · ${i.rotulo}: ${i.status === "aprovado" ? "aprovado" : "ALTERAÇÃO"}${i.texto ? "\n   " + i.texto : ""}`)).join("\n");
+  `${r.aprovados} aprovados · ${r.alteracoes} com alteração` + (prodN(r) ? ` · ${prodN(r)} ainda em produção` : ""), ""
+].concat(r.itens.map(i => `${typeof i.n === "number" ? String(i.n).padStart(2,"0") : "S"} · ${i.data} · ${i.rotulo}: ${i.status === "aprovado" ? "aprovado" : i.status === "producao" ? "AINDA EM PRODUÇÃO" : "ALTERAÇÃO"}${i.texto ? "\n   " + i.texto : ""}`)).join("\n");
 
 async function finaliza(){
   const nomeEl = $("#nomeFin"), nm = (nomeEl && nomeEl.value || "").trim();
@@ -435,20 +443,20 @@ function baixa(rid){
     const M = 20, W = 170; let y = 22;
     const linha = (t, tam, peso, cor) => { doc.setFont("helvetica", peso || "normal"); doc.setFontSize(tam); doc.setTextColor(...(cor || [0,0,0]));
       doc.splitTextToSize(String(t), W).forEach(l => { if (y > 280){ doc.addPage(); y = 22; } doc.text(l, M, y); y += tam * .45; }); };
-    linha("acohub · comprovante de aprovação", 9, "normal", [92,90,86]); y += 3;
+    linha(`${MARCA.alt} · comprovante de aprovação`, 9, "normal", [92,90,86]); y += 3;
     linha(`${r.cliente} · ${r.mes}`, 20, "bold"); y += 2;
     linha(`Finalizado em ${fmtData(r.em)}`, 11);
     linha(`Por ${r.nome}`, 11);
-    linha(`${r.aprovados} aprovados · ${r.alteracoes} com alteração`, 11); y += 4;
+    linha(`${r.aprovados} aprovados · ${r.alteracoes} com alteração` + (prodN(r) ? ` · ${prodN(r)} ainda em produção` : ""), 11); y += 4;
     doc.setDrawColor(0); doc.line(M, y, M + W, y); y += 8;
     r.itens.forEach(i => {
       if (y > 262){ doc.addPage(); y = 22; }
       linha(`${typeof i.n === "number" ? String(i.n).padStart(2,"0") : "S"} · ${i.data} · ${nome[i.tipo] || i.tipo} · ${i.rotulo}`, 12, "bold");
-      linha(i.status === "aprovado" ? "Aprovado" : "Alteração solicitada", 11, "normal", i.status === "aprovado" ? [30,127,70] : [200,40,20]);
+      linha(i.status === "aprovado" ? "Aprovado" : i.status === "producao" ? "Ainda em produção" : "Alteração solicitada", 11, "normal", i.status === "aprovado" ? [30,127,70] : i.status === "producao" ? [80,86,105] : [200,40,20]);
       if (i.texto) linha(i.texto, 11, "normal", [40,40,40]);
       y += 4;
     });
-    y += 4; linha(`Registro ${r.id}. Uma cópia desta aprovação foi registrada no sistema do AcoHub no momento da finalização.`, 9, "normal", [92,90,86]);
+    y += 4; linha(`Registro ${r.id}. Uma cópia desta aprovação foi registrada no sistema do ${MARCA.nome} no momento da finalização.`, 9, "normal", [92,90,86]);
     blob = doc.output("blob"); nomeArq = base + ".pdf";
   } else { blob = new Blob([resumoTexto(r)], {type:"text/plain;charset=utf-8"}); nomeArq = base + ".txt"; }
   const url = URL.createObjectURL(blob), a = document.createElement("a");

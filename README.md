@@ -20,6 +20,17 @@ public/
 Link de cada entrega: `https://acohub-entregas.web.app/<cliente>/<AAAA-MM>/`
 Link do cliente (todos os meses): `https://acohub-entregas.web.app/<cliente>/`
 
+## Marca de outra agência
+
+Por padrão a página usa a marca do AcoHub. Um cliente pode usar outra (ex.: Hok com a DeSanches):
+no `dados.js` e no `meses.js`, acrescente `marca: { logo, alt, nome, rodape, elemento: false }`,
+e carregue o CSS da marca depois do CSS base (ver `public/hok/marca/desanches.css`).
+
+## Post ainda em produção
+
+Um post com `emProducao: true` ganha o aviso de revisão, o roteiro e a opção "ainda em produção",
+que conta como resposta para finalizar a aprovação.
+
 ## Aprovações
 
 Cada aprovação finalizada vira um documento na coleção `aprovacoes` do Firestore

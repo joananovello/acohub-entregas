@@ -197,3 +197,15 @@ footer{margin-top:44px;font:200 13px/1.4 var(--mont);color:var(--suave)}
 }
 @media (max-width:520px){.contagem{gap:14px;font-size:12px}.contagem b{font-size:18px}.grade{gap:2px}.cel .tag-n{font-size:10px;padding:1px 7px}.cel .tipo .ico{width:16px;height:16px}.espiral{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.cel:hover img,.cel:focus-visible img{transform:none}}
+
+/* post ainda em produção */
+.pill.prod{background:var(--tinta);color:#fff;border-color:var(--tinta);font-size:10px;padding:1px 8px;align-self:flex-start;margin-top:3px}
+.item.ativo .pill.prod{background:#fff;color:var(--tinta);border-color:#fff}
+.cel .cel-prod{position:absolute;left:8px;top:36px;z-index:3;margin:0}
+.aviso-prod{border:1px solid var(--tinta);padding:12px 14px;margin:0 0 18px;font:400 14px/1.5 var(--mont)}
+.st.producao{background:var(--suave);border:1px solid var(--suave);color:#fff}
+.st-cel.producao{background:var(--suave);color:#fff}
+.opc[aria-pressed=true][data-s=producao]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.opc[hidden]{display:none}
+.cel.s-producao::before{box-shadow:inset 0 0 0 5px var(--suave)}.mini.s-producao{outline:2px solid var(--suave);outline-offset:1px}
+.legenda .aviso-prod{margin-bottom:18px}

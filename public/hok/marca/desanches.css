@@ -1,0 +1,11 @@
+/* identidade DeSanches, só para as páginas da Hok. Carregar depois do entrega.css ou cliente.css.
+   Fonte provisória: Montserrat, até chegarem as fontes oficiais da DeSanches. */
+:root{--creme:#F6F5F2;--tinta:#071330;--suave:#4E5669;--brasa:#0C4160;--linha:rgba(7,19,48,.14);
+  --santana:Montserrat,system-ui,sans-serif;--xtra:Montserrat,system-ui,sans-serif}
+.logo{width:150px}
+.barra img{width:110px;height:auto}
+.cliente,.secao,.secao-p,h1{font-weight:900!important;letter-spacing:-.02em}
+.grande-n{font-weight:900!important;letter-spacing:-.04em}
+.st.alteracao,.st-cel.alteracao,.opc[aria-pressed=true][data-s=alteracao]{color:#fff}
+.item:hover,.opc:hover{background:rgba(7,19,48,.06)}
+.chamada .n{color:#8fb3c9}
