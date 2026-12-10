@@ -72,9 +72,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <div>
       <h2 class="secao" id="secao"></h2>
       <p class="respiro">os posts na ordem de publicação. toque em cada um para ver tudo.</p>
-      <div class="filtro" id="filtro" role="group" aria-label="filtrar posts" hidden>
-        <button data-f="todos" aria-pressed="true">todos</button><button data-f="mudou" aria-pressed="false">só o que mudou</button>
-      </div>
+      <div class="filtro" id="filtro" role="group" aria-label="filtrar posts" hidden></div>
     </div>
     ${MARCA.elemento ? `<img class="espiral" src="/_base/ds/espiral.svg" alt="">` : ""}
   </div>
@@ -225,16 +223,22 @@ if (fora.length){
 
 /* filtro "só o que mudou" (a partir da segunda rodada) */
 let filtro = "todos";
-$("#filtro").hidden = !temAjustado;
+const nomesTag = [...new Set(posts.map(p => p.tag).filter(Boolean))];
+const opcoesFiltro = [["todos","todos"]].concat(temAjustado ? [["mudou","só o que mudou"]] : [], nomesTag.map(t => ["tag:" + t, t]));
+$("#filtro").innerHTML = opcoesFiltro.map(([v,l]) => `<button data-f="${esc(v)}" aria-pressed="${v === "todos"}"${v.startsWith("tag:") ? ` class="f-tag" style="--tag:${esc((TAGS[l] || {}).cor || "#000")};--tag-txt:${esc((TAGS[l] || {}).texto || "#fff")}"` : ""}>${esc(l)}</button>`).join("");
+$("#filtro").hidden = opcoesFiltro.length < 2;
+const passaFiltro = p => filtro === "todos" ? true : filtro === "mudou" ? estadoDe(p) === "ajustado" : filtro.startsWith("tag:") ? p.tag === filtro.slice(4) : true;
 function aplicaFiltro(){
   posts.forEach((p,i) => {
-    const some = filtro === "mudou" && estadoDe(p) !== "ajustado";
+    const some = !passaFiltro(p);
     document.querySelectorAll(`.cel[data-i="${i}"], .bolinha[data-i="${i}"], li[data-li="${i}"]`).forEach(el => el.hidden = some);
   });
   document.querySelectorAll("#filtro button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filtro));
+  const sec = document.querySelector(".fora-sec");
+  if (sec) sec.hidden = !fora.some(passaFiltro);
 }
 $("#filtro").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b){ filtro = b.dataset.f; aplicaFiltro(); } });
-const visiveis = () => posts.map((p,i) => i).filter(i => filtro !== "mudou" || estadoDe(posts[i]) === "ajustado");
+const visiveis = () => posts.map((p,i) => i).filter(i => passaFiltro(posts[i]));
 
 /* visualizador */
 const modal = $("#modal"), trilho = $("#trilho"), janela = $("#janela");
@@ -480,7 +484,7 @@ function pintaStatus(){
   $("#chamadaT").textContent = nada ? "tudo aprovado!" : tudo ? "tudo revisado!" : rodadaAtual > 1 ? `${primeiro}, os ajustes voltaram` : `${primeiro}, sua aprovação`;
   $("#chamadaP").textContent = nada ? "Todos os posts deste mês já foram aprovados. Obrigado!"
     : tudo ? "Agora toque em finalizar para registrar a aprovação."
-    : rodadaAtual > 1 ? `Os posts já aprovados ficaram travados. Revise só ${nP > 1 ? "os " + nP + " posts que voltaram" : "o post que voltou"} para você e, no fim, toque em finalizar.`
+    : rodadaAtual > 1 ? `Os posts já aprovados ficaram travados. ${nP > 1 ? "Faltam " + nP + " posts" : "Falta 1 post"} para você revisar e, no fim, toque em finalizar.`
     : "Abra cada post e marque aprovado ou alteração. No fim, toque em finalizar.";
   $("#comecar").textContent = feitos ? "continuar aprovando" : rodadaAtual > 1 ? "ver os ajustes" : "começar a aprovar";
   $("#comecar").hidden = tudo || nada;

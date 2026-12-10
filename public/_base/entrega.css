@@ -264,3 +264,5 @@ a.botao{text-decoration:none}
 .fora-sec{margin-top:48px}.fora-sec .respiro{margin-bottom:20px}
 .bolinha .anel-txt{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;text-align:center;padding:6px;background:#E6E4E0;font:400 8px/1.15 Georgia,serif;color:#1F1E1C;overflow:hidden}
 .destaques{flex-wrap:wrap}
+.filtro .f-tag[aria-pressed=true]{background:var(--tag);color:var(--tag-txt)}
+.filtro button+button{border-left:1px solid var(--tinta)}
