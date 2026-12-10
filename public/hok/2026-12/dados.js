@@ -12,7 +12,7 @@ Dos Clans às mentorias, das Masterclasses às Expeditions, cada experiência fo
 Essa retrospectiva tem a participação de cada Hoker, mentor, convidado e parceiro que esteve com a gente.
 
 Qual experiência mais marcou o seu ano com o Hok? 🦅` },
-    { id:"post-02", n:2, data:"09/12", tipo:"imagem", rotulo:"Aviso de recesso",
+    { id:"post-02", n:2, estado:"publicado", data:"09/12", tipo:"imagem", rotulo:"Aviso de recesso",
       midia:["assets/post02_1.jpg?v=1"], legenda:`O Hok faz uma pausa entre 14 de dezembro e 3 de janeiro.
 
 2026 teve muita conversa boa, muitos quilômetros rodados e muitos negócios sendo repensados. Agora é hora de parar um pouco, olhar para o que foi construído e preparar o que vem pela frente.
