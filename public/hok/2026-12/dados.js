@@ -4,7 +4,7 @@ window.ENTREGA = {
   cliente: "Hok", slug: "hok", perfil: "@grupo.hok", mes: "dezembro 2026", mesId: "2026-12",
   marca: { logo: "/hok/marca/desanches-marinho.png", alt: "desanches", nome: "DeSanches", rodape: "desanches comunicação", elemento: false },
   posts: [
-    { id:"post-01", n:1, data:"07/12", tipo:"carrossel", rotulo:"Retrospectiva 2026",
+    { id:"post-01", n:1, estado:"publicado", data:"07/12", tipo:"carrossel", rotulo:"Retrospectiva 2026",
       midia:["assets/post01_1.jpg?v=1","assets/post01_2.jpg?v=1","assets/post01_3.jpg?v=1","assets/post01_4.jpg?v=1","assets/post01_5.jpg?v=1","assets/post01_6.jpg?v=1"], legenda:`Em 2026, compartilhamos desafios, conhecemos outras formas de fazer e levamos novas perspectivas para dentro das empresas.
 
 Dos Clans às mentorias, das Masterclasses às Expeditions, cada experiência foi uma oportunidade de aprender, se conectar e repensar decisões.
