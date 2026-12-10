@@ -56,8 +56,8 @@ Veio em cada encontro, em cada mentoria, em cada conversa que fez alguém enxerg
 De todo o Hok, obrigado por um 2026 de conversas que mudaram decisões.
 
 Feliz Natal!` },
-    { id:"post-08", n:8, data:"28/12", tipo:"carrossel", rotulo:"Checklist do empresário",
-      midia:["assets/post08_1.jpg?v=1","assets/post08_2.jpg?v=1","assets/post08_3.jpg?v=1","assets/post08_4.jpg?v=1","assets/post08_5.jpg?v=1","assets/post08_6.jpg?v=1","assets/post08_7.jpg?v=1"], legenda:`Fim de ano é um bom momento para parar um pouquinho e olhar para o negócio com mais calma.
+    { id:"post-08", n:8, estado:"ajustado", rodada:2, historico:[{ rodada:1, data:"2026-12-04", midia:["assets/post08_1_r1.jpg","assets/post08_2.jpg?v=1","assets/post08_3.jpg?v=1","assets/post08_4.jpg?v=1","assets/post08_5.jpg?v=1","assets/post08_6.jpg?v=1","assets/post08_7.jpg?v=1"] }], data:"28/12", tipo:"carrossel", rotulo:"Checklist do empresário",
+      midia:["assets/post08_1.jpg?v=2","assets/post08_2.jpg?v=1","assets/post08_3.jpg?v=1","assets/post08_4.jpg?v=1","assets/post08_5.jpg?v=1","assets/post08_6.jpg?v=1","assets/post08_7.jpg?v=1"], legenda:`Fim de ano é um bom momento para parar um pouquinho e olhar para o negócio com mais calma.
 
 Separamos um checklist com cinco pontos para ver como você chega em 2027: números do ano, o que mais deu resultado, equipe alinhada, caixa para o começo do ano e pessoas com quem trocar ideias.
 
