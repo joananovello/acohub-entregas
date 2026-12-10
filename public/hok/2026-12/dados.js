@@ -1,7 +1,7 @@
 /* entrega de dezembro 2026 · Hok (identidade DeSanches)
    Edite só este arquivo e a pasta assets/ para mudar o conteúdo da entrega. */
 window.ENTREGA = {
-  cliente: "Hok", slug: "hok", perfil: "@grupo.hok", mes: "dezembro 2026", mesId: "2026-12",
+  cliente: "Hok", slug: "hok", perfil: "@grupo.hok", mes: "dezembro 2026", mesId: "2026-12", envio: "2026-12-10",
   marca: { logo: "/hok/marca/desanches-marinho.png", alt: "desanches", nome: "DeSanches", rodape: "desanches comunicação", elemento: false },
   posts: [
     { id:"post-01", n:1, estado:"publicado", data:"07/12", tipo:"carrossel", rotulo:"Retrospectiva 2026",
@@ -18,16 +18,16 @@ Qual experiência mais marcou o seu ano com o Hok? 🦅` },
 2026 teve muita conversa boa, muitos quilômetros rodados e muitos negócios sendo repensados. Agora é hora de parar um pouco, olhar para o que foi construído e preparar o que vem pela frente.
 
 Voltamos no dia 4 de janeiro, com 2027 repleto de coisas boas!` },
-    { id:"post-03", n:3, data:"14/12", tipo:"imagem", rotulo:"Aniversário de Pato Branco",
-      midia:["assets/post03_1.jpg?v=1"], legenda:`Hoje comemoramos os 74 anos de Pato Branco!
+    { id:"post-03", n:3, estado:"ajustado", rodada:2, historico:[{ rodada:1, data:"2026-12-04", midia:["assets/post03_1_r1.jpg"] }], data:"14/12", tipo:"imagem", rotulo:"Aniversário de Pato Branco",
+      midia:["assets/post03_1.jpg?v=2"], legenda:`Hoje comemoramos os 74 anos de Pato Branco!
 
 Uma cidade do interior que escolheu apostar em educação, tecnologia e em gente com coragem de empreender, e virou referência por isso.
 
 É aqui que fica a casa do Hok. É aqui que acontecem muitas das conversas que mudam o rumo dos negócios dos nossos Hokers. E é daqui que saímos pra buscar repertório em outros lugares.
 
 Parabéns, Pato Branco. Obrigado por ser o ambiente certo pra gente crescer.` },
-    { id:"post-04", n:4, data:"16/12", tipo:"carrossel", rotulo:"Resultados dos Hokers",
-      midia:["assets/post04_1.jpg?v=1","assets/post04_2.jpg?v=1","assets/post04_3.jpg?v=1","assets/post04_4.jpg?v=1","assets/post04_5.jpg?v=1","assets/post04_6.jpg?v=1","assets/post04_7.jpg?v=1"], legenda:`2026 trouxe crescimento, novas fontes de receita e conexões que se transformaram em oportunidades para os Hokers.
+    { id:"post-04", n:4, estado:"ajustado", rodada:2, historico:[{ rodada:1, data:"2026-12-04", midia:["assets/post04_1.jpg?v=1","assets/post04_2.jpg?v=1","assets/post04_3.jpg?v=1","assets/post04_4_r1.jpg","assets/post04_5_r1.jpg","assets/post04_6_r1.jpg","assets/post04_7_r1.jpg"] }], data:"16/12", tipo:"carrossel", rotulo:"Resultados dos Hokers",
+      midia:["assets/post04_1.jpg?v=1","assets/post04_2.jpg?v=1","assets/post04_3.jpg?v=1","assets/post04_4.jpg?v=2","assets/post04_5.jpg?v=2","assets/post04_6.jpg?v=2","assets/post04_7.jpg?v=2"], legenda:`2026 trouxe crescimento, novas fontes de receita e conexões que se transformaram em oportunidades para os Hokers.
 
 Nos acompanhamentos do ano, vimos empresas ampliando o faturamento, equipes crescendo e empresários desenvolvendo novas frentes de atuação.
 
@@ -46,10 +46,10 @@ Networking que muda o rumo de um negócio começa pelo ambiente certo, com empre
 É isso que acontece no Hok Club: encontros frequentes, com as mesmas pessoas, falando do que realmente importa no negócio de cada um.
 
 O pré-cadastro para 2027 já está aberto. Entre em contato!` },
-    { id:"post-06", n:6, data:"21/12", tipo:"reel", rotulo:"Vídeo retrospectiva", emProducao:true,
+    { id:"post-06", n:6, estado:"ajustado", rodada:2, data:"21/12", tipo:"reel", rotulo:"Vídeo retrospectiva", video:"assets/post06_video.mp4?v=1",
       capaTexto:"vídeo retrospectiva", roteiro:"", legenda:"" },
-    { id:"post-07", n:7, data:"24/12", tipo:"imagem", rotulo:"Feliz Natal",
-      midia:["assets/post07_1.jpg?v=1"], legenda:`Esse ano, o presente veio antes do embrulho.
+    { id:"post-07", n:7, estado:"ajustado", rodada:2, historico:[{ rodada:1, data:"2026-12-04", midia:["assets/post07_1_r1.jpg"] }], data:"24/12", tipo:"imagem", rotulo:"Feliz Natal",
+      midia:["assets/post07_1.jpg?v=2"], legenda:`Esse ano, o presente veio antes do embrulho.
 
 Veio em cada encontro, em cada mentoria, em cada conversa que fez alguém enxergar o próprio negócio de outro jeito.
 
@@ -64,8 +64,8 @@ Separamos um checklist com cinco pontos para ver como você chega em 2027: núme
 Salva o post e responde quando tiver um tempinho. Se algum item ficar em branco, tudo bem, ainda dá tempo de organizar.
 
 E se quiser começar o ano perto de outros empresários, o Hok Club é esse ambiente de troca. O pré-cadastro para 2027 está aberto. Entre em contato!` },
-    { id:"post-09", n:9, data:"31/12", tipo:"imagem", rotulo:"Feliz Ano Novo",
-      midia:["assets/post09_1.jpg?v=1"], legenda:`Embarque confirmado para 2027.
+    { id:"post-09", n:9, estado:"ajustado", rodada:2, historico:[{ rodada:1, data:"2026-12-04", midia:["assets/post09_1_r1.jpg"] }], data:"31/12", tipo:"imagem", rotulo:"Feliz Ano Novo",
+      midia:["assets/post09_1.jpg?v=2"], legenda:`Embarque confirmado para 2027.
 
 Esse ano, voamos juntos. No próximo, vamos voar mais alto.
 
