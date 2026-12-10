@@ -156,7 +156,7 @@ const destaca = s => esc(s).replace(/(^|[\s(])([#@][\p{L}\p{N}_]+(?:\.[\p{L}\p{N
 const nome = {carrossel:"carrossel", reel:"reels", imagem:"imagem", stories:"stories"};
 const ico = t => `<svg class="ico" aria-hidden="true"><use href="#i-${t}"/></svg>`;
 const pad = n => typeof n === "number" ? String(n).padStart(2,"0") : n;
-const numTxt = p => typeof p.n === "number" ? pad(p.n) : "S";
+const numTxt = p => typeof p.n === "number" ? pad(p.n) : String(p.n == null ? "S" : p.n);
 const dataBR = iso => { const [a,m,d] = String(iso).split("-").map(Number); return a && m && d ? new Date(a, m-1, d) : null; };
 const ddmm = d => d ? String(d.getDate()).padStart(2,"0") + "/" + String(d.getMonth()+1).padStart(2,"0") : "";
 
@@ -170,10 +170,17 @@ const anteriorDe = p => (p.historico && p.historico.length) ? p.historico[p.hist
 /* capa dos reels: imagem enviada pelo time ou capa provisória em CSS */
 const capaHTML = (p, extra) => `<div class="capa"><h3>${esc(p.capaTexto || p.rotulo || "")}</h3><small>${extra || "capa provisória"}</small></div>`;
 const capaReel = (p, extra) => p.capa ? `<img src="${esc(p.capa)}" alt="" loading="lazy">` : capaHTML(p, extra);
-const thumb = p => p.tipo === "reel" ? capaReel(p) : `<img src="${esc(p.midia[0])}" alt="" loading="lazy">`;
+const semArte = p => !(p.midia && p.midia.length);
+const rotuloProd = p => p.tipo === "stories" ? "stories em produção" : p.tipo === "reel" ? "capa provisória" : "arte em produção";
+const thumb = p => p.tipo === "reel" ? capaReel(p) : semArte(p) ? capaHTML(p, rotuloProd(p)) : `<img src="${esc(p.midia[0])}" alt="" loading="lazy">`;
+/* tags de projeto (ex.: máquina comercial), com a cor de cada um definida em "tags" no dados.js */
+const TAGS = entrega.tags || {};
+const tagHTML = (p, cls) => p.tag ? `<span class="pill tag-proj ${cls || ""}" style="--tag:${esc((TAGS[p.tag] || {}).cor || "#000")};--tag-txt:${esc((TAGS[p.tag] || {}).texto || "#fff")}">${esc(p.tag)}</span>` : "";
+const foraTxt = p => p.fora ? `<span class="pill fora-p">${esc(p.fora)}</span>` : "";
 
 const posts = entrega.posts;
-const feed = posts.filter(p => p.tipo !== "stories");
+const feed = posts.filter(p => p.tipo !== "stories" && !p.fora);
+const fora = posts.filter(p => p.fora);
 const nPosts = feed.length;
 const temAjustado = posts.some(p => estadoDe(p) === "ajustado");
 const rodadaAtual = Math.max(1, ...posts.filter(p => !travado(p)).map(rodadaDe));
@@ -197,19 +204,24 @@ if (envio){
 /* selo de cada post na grade e na lista */
 const seloTxt = p => publicado(p) ? "publicado" : travado(p) ? "aprovado" : estadoDe(p) === "ajustado" ? `ajustado · rodada ${rodadaDe(p)}` : "aguardando você";
 
-$("#lista").innerHTML = posts.map((p,i) => `<li data-li="${i}"><button class="item" data-i="${i}" aria-label="${esc((typeof p.n==="number"?"post "+p.n:"stories")+", "+p.data+", "+p.rotulo+", "+seloTxt(p))}">
+$("#lista").innerHTML = posts.map((p,i) => `<li data-li="${i}"><button class="item" data-i="${i}" aria-label="${esc((p.tipo!=="stories"?"post "+p.n:"stories")+", "+p.data+", "+p.rotulo+", "+seloTxt(p))}">
   <span class="mini">${thumb(p)}</span>
-  <span class="meta"><span class="linha1"><span class="num">${p.n}</span>${ico(p.tipo)}${esc(p.data)}</span><span class="rot">${esc(p.rotulo)}</span>${p.emProducao ? `<span class="pill prod">em produção</span>` : ""}${travado(p) ? `<span class="pill selo trav">${ico("cadeado")}${seloTxt(p)}</span>` : estadoDe(p) === "ajustado" ? `<span class="pill selo">ajustado · rodada ${rodadaDe(p)}</span>` : ""}</span>
+  <span class="meta"><span class="linha1"><span class="num">${esc(p.n)}</span>${ico(p.tipo)}${esc(p.data)}</span><span class="rot">${esc(p.rotulo)}</span>${tagHTML(p, "mini-tag")}${foraTxt(p)}${p.emProducao ? `<span class="pill prod">em produção</span>` : ""}${travado(p) ? `<span class="pill selo trav">${ico("cadeado")}${seloTxt(p)}</span>` : estadoDe(p) === "ajustado" ? `<span class="pill selo">ajustado · rodada ${rodadaDe(p)}</span>` : ""}</span>
   <span class="st" data-st="${p.id}" aria-hidden="true"></span>
 </button></li>`).join("");
 
-const stories = posts.filter(p => p.tipo === "stories");
-$("#destaques").innerHTML = stories.map(p => `<button class="bolinha" data-i="${posts.indexOf(p)}" aria-label="abrir stories ${esc(p.data)}"><span class="anel"><img src="${esc(p.midia[0])}" alt=""></span>stories ${esc(p.data)}</button>`).join("");
+const stories = posts.filter(p => p.tipo === "stories" && !p.fora);
+$("#destaques").innerHTML = stories.map(p => `<button class="bolinha" data-i="${posts.indexOf(p)}" aria-label="abrir stories ${esc(p.data)}"><span class="anel"${p.tag ? ` style="border-color:${esc((TAGS[p.tag] || {}).cor || "")}"` : ""}>${semArte(p) ? `<span class="anel-txt">${esc(p.rotulo)}</span>` : `<img src="${esc(p.midia[0])}" alt="">`}</span>stories ${esc(p.data)}</button>`).join("");
 
-$("#grade").innerHTML = feed.map(p => `<button class="cel" data-i="${posts.indexOf(p)}" aria-label="post ${p.n}, ${esc(p.data)}, ${esc(p.rotulo)}, ${esc(seloTxt(p))}">
-  ${p.tipo === "reel" ? capaReel(p) : `<img src="${esc(p.midia[0])}" alt="${esc(p.rotulo)}" loading="lazy">`}
-  <span class="pill tag-n">${esc(p.data)}</span><span class="tipo">${ico(p.tipo)}</span>${p.emProducao ? `<span class="pill prod cel-prod">em produção</span>` : ""}<span class="st-cel" data-stc="${p.id}" hidden></span><span class="ver">ver</span>
-</button>`).join("");
+const celHTML = p => `<button class="cel" data-i="${posts.indexOf(p)}" aria-label="post ${esc(p.n)}, ${esc(p.data)}, ${esc(p.rotulo)}, ${esc(seloTxt(p))}">
+  ${p.tipo === "reel" ? capaReel(p) : semArte(p) ? capaHTML(p, rotuloProd(p)) : `<img src="${esc(p.midia[0])}" alt="${esc(p.rotulo)}" loading="lazy">`}
+  <span class="cel-tags"><span class="pill tag-n">${esc(p.data)}</span>${tagHTML(p)}${p.emProducao ? `<span class="pill prod">em produção</span>` : ""}</span><span class="tipo">${ico(p.tipo)}</span><span class="st-cel" data-stc="${p.id}" hidden></span><span class="ver">ver</span>
+</button>`;
+$("#grade").innerHTML = feed.map(celHTML).join("");
+/* peças fora do feed do Instagram (LinkedIn, anúncio) */
+if (fora.length){
+  $("#grade").insertAdjacentHTML("afterend", `<section class="fora-sec"><h2 class="secao-p">fora do feed</h2><p class="respiro">linkedin e anúncios. não aparecem no perfil do instagram.</p><div class="grade fora-grade">${fora.map(p => celHTML(p).replace('<span class="tipo">', `<span class="pill fora-p cel-fora">${esc(p.fora)}</span><span class="tipo">`)).join("")}</div></section>`);
+}
 
 /* filtro "só o que mudou" (a partir da segunda rodada) */
 let filtro = "todos";
@@ -243,13 +255,14 @@ function render(){
   paraVideo();
   janela.className = "janela " + (p.tipo === "reel" || p.tipo === "stories" ? "r916" : "r45");
   if (p.tipo === "reel") trilho.innerHTML = slideReel(v);
+  else if (semArte(v)) trilho.innerHTML = `<div class="slide">${capaHTML(v, rotuloProd(v))}</div>`;
   else trilho.innerHTML = v.midia.map((src,k) => `<div class="slide"><img src="${esc(src)}" alt="${esc(p.rotulo)}, ${k+1} de ${v.midia.length}" draggable="false"></div>`).join("");
-  total = p.tipo === "reel" ? 1 : v.midia.length;
+  total = p.tipo === "reel" || semArte(v) ? 1 : v.midia.length;
   slide = 0;
   $("#pontos").innerHTML = total > 1 ? Array.from({length:total},()=>"<i></i>").join("") : "";
   $("#mNum").textContent = numTxt(p);
   $("#mRot").textContent = p.rotulo;
-  $("#mChips").innerHTML = `<span class="pill">${ico(p.tipo)}${nome[p.tipo]}</span><span class="pill">${esc(p.data)}</span>`
+  $("#mChips").innerHTML = `<span class="pill">${ico(p.tipo)}${nome[p.tipo]}</span><span class="pill">${esc(p.data)}</span>${tagHTML(p)}${foraTxt(p)}`
     + (travado(p) ? `<span class="pill selo trav">${ico("cadeado")}${seloTxt(p)}</span>` : estadoDe(p) === "ajustado" ? `<span class="pill selo">ajustado · rodada ${rodadaDe(p)}</span>` : "");
   $("#verAnt").hidden = !(ant && estadoDe(p) === "ajustado");
   $("#verAnt").textContent = verAnt ? "voltar para a versão nova" : "ver versão anterior";
@@ -257,6 +270,8 @@ function render(){
   $("#mAvisoVer").textContent = verAnt && ant ? `você está vendo a versão anterior${ant.rodada ? " (rodada " + ant.rodada + ")" : ""}${ant.data ? ", de " + ddmm(dataBR(ant.data)) : ""}. responda sobre a versão nova.` : "";
   $("#mLeg").innerHTML = v.legenda ? destaca(v.legenda) : `<span class="vazio">${p.tipo === "stories" ? "stories não leva legenda." : "legenda em produção."}</span>`;
   $("#mAvisoProd").hidden = !(p.emProducao && !v.video);
+  $("#mAvisoProd").textContent = p.tipo === "reel" ? "este vídeo ainda está em produção, mas precisa da sua revisão. confira a capa, o roteiro e a legenda e responda abaixo, mesmo que o vídeo não esteja pronto." : "esta peça ainda está em produção, mas precisa da sua revisão. confira a ideia e o texto e responda abaixo, mesmo que a arte não esteja pronta.";
+  $("#mRotBox h4").textContent = v.roteiroTitulo || "roteiro";
   $("#mRotBox").hidden = !(v.roteiro || p.emProducao);
   $("#mRoteiro").textContent = v.roteiro || (p.emProducao ? "roteiro em produção." : "");
   pintaAprov();
@@ -558,7 +573,7 @@ const linhaItem = (i, interno) => {
   const ext = [];
   if (!i.travado && i.rodada > 1) ext.push(`rodada ${i.rodada}`);
   if (interno && !i.travado && i.rodada >= 4) ext.push("rodada " + i.rodada + ": fora do incluso");
-  let t = `${typeof i.n === "number" ? String(i.n).padStart(2,"0") : "S"} · ${i.data} · ${i.rotulo}: ${st}${ext.length ? " (" + ext.join(" · ") + ")" : ""}`;
+  let t = `${typeof i.n === "number" ? String(i.n).padStart(2,"0") : i.n} · ${i.data} · ${i.rotulo}${i.tag ? " [" + i.tag + "]" : ""}: ${st}${ext.length ? " (" + ext.join(" · ") + ")" : ""}`;
   if (i.texto) t += "\n   " + i.texto;
   if (i.imagens && i.imagens.length) i.imagens.forEach((m,k) => { t += `\n   ${marcaNome[m.marca] || m.marca}: anexo ${m.anexo || "imagem " + (k+1)}`; });
   return t;
@@ -580,7 +595,7 @@ async function finaliza(){
   const itens = posts.map(p => {
     if (travado(p)) return {id: p.id, n: p.n, data: p.data, tipo: p.tipo, rotulo: p.rotulo, status: "aprovado", texto: "", travado: true, rodada: rodadaDe(p), estado: estadoDe(p)};
     const r = respDe(p);
-    return {id: p.id, n: p.n, data: p.data, tipo: p.tipo, rotulo: p.rotulo, status: r.status, texto: r.texto || "", travado: false, rodada: rodadaDe(p), estado: estadoDe(p),
+    return {id: p.id, n: p.n, data: p.data, tipo: p.tipo, rotulo: p.rotulo, tag: p.tag || "", fora: p.fora || "", status: r.status, texto: r.texto || "", travado: false, rodada: rodadaDe(p), estado: estadoDe(p),
       imagens: (r.imagens || []).map((m,k) => ({id: m.id, marca: m.marca, anexo: anexoNome(p, m, k), arquivo: nomeArqImg(p, m, k)}))};
   });
   const r = {id: "r" + Date.now(), em: new Date().toISOString(), nome: nm, cliente: entrega.cliente, mes: entrega.mes, rodada: rodadaAtual,
@@ -677,7 +692,7 @@ function baixa(rid){
     doc.setDrawColor(0); doc.line(M, y, M + W, y); y += 8;
     r.itens.forEach(i => {
       if (y > 262){ doc.addPage(); y = 22; }
-      linha(`${typeof i.n === "number" ? String(i.n).padStart(2,"0") : "S"} · ${i.data} · ${nome[i.tipo] || i.tipo} · ${i.rotulo}`, 12, "bold");
+      linha(`${typeof i.n === "number" ? String(i.n).padStart(2,"0") : i.n} · ${i.data} · ${nome[i.tipo] || i.tipo} · ${i.rotulo}`, 12, "bold");
       linha(i.travado ? (i.estado === "publicado" ? "Publicado" : "Aprovado em rodada anterior (travado)") : (i.status === "aprovado" ? "Aprovado" : i.status === "producao" ? "Ainda em produção" : "Alteração solicitada") + (i.rodada > 1 ? ` · rodada ${i.rodada}` : ""), 11, "normal", i.status === "aprovado" ? [30,127,70] : i.status === "producao" ? [80,86,105] : [200,40,20]);
       if (i.texto) linha(i.texto, 11, "normal", [40,40,40]);
       if (i.imagens && i.imagens.length) linha("Imagens anexadas: " + i.imagens.map(m => `${m.arquivo} (${marcaNome[m.marca] || m.marca})`).join(", "), 10, "normal", [92,90,86]);
