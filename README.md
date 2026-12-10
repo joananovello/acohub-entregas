@@ -31,6 +31,29 @@ e carregue o CSS da marca depois do CSS base (ver `public/hok/marca/desanches.cs
 Um post com `emProducao: true` ganha o aviso de revisão, o roteiro e a opção "ainda em produção",
 que conta como resposta para finalizar a aprovação.
 
+## Rodadas, travas e estados (sistema ah-aprovacao)
+
+O link do cliente é sempre o mesmo no mês. A cada rodada, atualize o `dados.js` e publique de novo.
+
+No `dados.js` da entrega:
+- `envio: "AAAA-MM-DD"`: data de envio da rodada. O topo mostra "enviado em" e "responda até" (envio + 5 dias; para outro prazo, use `prazo: "AAAA-MM-DD"`).
+
+Em cada post:
+- `estado`: `"novo"` (padrão, selo "aguardando você"), `"ajustado"`, `"aprovado"` ou `"publicado"`.
+  Aprovado e publicado ficam travados: sem botões e fora da contagem de pendentes.
+  Publicado só quando o time avisar que o post entrou no ar, e só depois de aprovado.
+- `rodada`: número da rodada do post (padrão 1). A resposta do cliente vale só para a rodada atual.
+  Da rodada 4 em diante, o resumo interno marca "fora do incluso" (o cliente não vê).
+- `historico`: versões anteriores, a mais recente por último, ex.:
+  `historico: [{ rodada: 1, data: "2026-12-01", legenda: `...`, midia: ["assets/post02_1_r1.jpg"] }]`.
+  Post ajustado com histórico mostra "ver versão anterior".
+- Reel: `capa` (imagem) e `video` (mp4 leve). Sem vídeo: `emProducao: true`, com `capa` ou só `capaTexto` (capa provisória).
+
+Na página, o cliente também pode anexar até 10 imagens por aprovação e marcar cada uma como
+"referência" ou "trocar a foto". As imagens ficam no aparelho dele e vão pelo botão "enviar imagens"
+(compartilhar ou baixar, com o nome `cliente_mes-aaaa_postNN_tipo_n.jpg`). No Firestore vai só o nome de cada uma.
+Ao finalizar, a página mostra "copiar resposta" e "enviar pelo whatsapp" com o resumo.
+
 ## Aprovações
 
 Cada aprovação finalizada vira um documento na coleção `aprovacoes` do Firestore
