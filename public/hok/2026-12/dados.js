@@ -46,7 +46,7 @@ Networking que muda o rumo de um negócio começa pelo ambiente certo, com empre
 É isso que acontece no Hok Club: encontros frequentes, com as mesmas pessoas, falando do que realmente importa no negócio de cada um.
 
 O pré-cadastro para 2027 já está aberto. Entre em contato!` },
-    { id:"post-06", n:6, estado:"ajustado", rodada:2, data:"21/12", tipo:"reel", rotulo:"Vídeo retrospectiva", video:"assets/post06_video.mp4?v=1",
+    { id:"post-06", n:6, estado:"ajustado", rodada:2, data:"21/12", tipo:"reel", rotulo:"Vídeo retrospectiva", video:"assets/post06_video.mp4?v=1", capa:"assets/post06_capa.jpg?v=1",
       capaTexto:"vídeo retrospectiva", roteiro:"", legenda:"" },
     { id:"post-07", n:7, estado:"ajustado", rodada:2, historico:[{ rodada:1, data:"2026-12-04", midia:["assets/post07_1_r1.jpg"] }], data:"24/12", tipo:"imagem", rotulo:"Feliz Natal",
       midia:["assets/post07_1.jpg?v=2"], legenda:`Esse ano, o presente veio antes do embrulho.
